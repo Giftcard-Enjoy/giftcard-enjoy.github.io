@@ -5,537 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0a09">
-<title>Un regalo per te</title>
-
-<!-- Anteprima quando il link viene incollato su WhatsApp: non svela il contenuto -->
-<meta property="og:title" content="Un regalo di Natale per te ✨">
-<meta property="og:description" content="Qualcuno ha pensato a te.">
+<title>Enjoy · Gift Card</title>
+<meta property="og:title" content="Enjoy · Gift Card">
+<meta property="og:description" content="Regala un momento Enjoy.">
 <meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Pinyon+Script&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --nero:#0b0a09;
-    --nero-2:#141210;
-    --avorio:#f3ece0;
-    --avorio-soft:rgba(243,236,224,.72);
-    --oro:#c9a96e;
-    --oro-chiaro:#ecd8ae;
-    --oro-scuro:#8f7240;
-    --linea:rgba(201,169,110,.35);
+    --nero:#0b0a09;--avorio:#f3ece0;--avorio-soft:rgba(243,236,224,.72);
+    --oro:#c9a96e;--oro-chiaro:#ecd8ae;--linea:rgba(201,169,110,.35);
     --gradiente-oro:linear-gradient(115deg,#8f7240 0%,#e9d3a3 28%,#c9a96e 50%,#f5e6c4 70%,#a8874f 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--nero);
-    color:var(--avorio);
-    font-family:'Cormorant Garamond',Georgia,serif;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    min-height:100vh;
-  }
-  body.chiusa{overflow:hidden;height:100vh}
-
-  /* Luce calda di fondo */
-  .alone{
-    position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(ellipse 80% 55% at 50% 0%,rgba(201,169,110,.14),transparent 70%),
-      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(120,30,35,.10),transparent 70%);
-  }
+  body{background:var(--nero);color:var(--avorio);font-family:'Cormorant Garamond',Georgia,serif;
+    -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+  .alone{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(201,169,110,.14),transparent 70%),
+               radial-gradient(ellipse 70% 50% at 50% 100%,rgba(120,30,35,.10),transparent 70%)}
   #neve{position:fixed;inset:0;z-index:1;pointer-events:none}
 
-  /* ---------- BUSTA ---------- */
-  .busta{
-    position:fixed;inset:0;z-index:50;
+  main{position:relative;z-index:2;min-height:100vh;min-height:100svh;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:2rem;
-  }
-  .busta .meta{
-    position:absolute;left:0;right:0;height:50.5%;
-    background:var(--nero-2);
-    transition:transform 1.4s cubic-bezier(.77,0,.18,1);
-  }
-  .busta .meta.su{top:0;border-bottom:1px solid var(--linea);
-    background:linear-gradient(180deg,#0e0d0b,#171512)}
-  .busta .meta.giu{bottom:0;
-    background:linear-gradient(0deg,#0e0d0b,#171512)}
-  .busta.aperta .meta.su{transform:translateY(-101%)}
-  .busta.aperta .meta.giu{transform:translateY(101%)}
-  .busta .contenuto{position:relative;z-index:2;transition:opacity .6s ease, transform .9s ease}
-  .busta.aperta .contenuto{opacity:0;transform:scale(1.08)}
-  .busta.finita{display:none}
-
-  .marchio{
-    font-family:'Jost',sans-serif;font-weight:300;
-    letter-spacing:.42em;font-size:.68rem;color:var(--oro);
-    text-transform:uppercase;padding-left:.42em;
-  }
-  .per-te{
-    font-family:'Pinyon Script',cursive;
-    font-size:clamp(2.8rem,12vw,4.2rem);
-    line-height:1.15;margin:1.6rem 0 2.4rem;
-    background:var(--gradiente-oro);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    min-height:1.2em;
-  }
-  .sigillo{
-    width:104px;height:104px;border-radius:50%;border:none;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#f3e2bb 0%,#c9a96e 38%,#8f7240 80%,#6f5631 100%);
-    box-shadow:0 10px 30px rgba(0,0,0,.6), inset 0 -4px 10px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.35);
-    display:grid;place-items:center;position:relative;margin:0 auto;
-    animation:respiro 3.2s ease-in-out infinite;
-    -webkit-tap-highlight-color:transparent;
-    transition:transform .5s ease, opacity .5s ease;
-  }
-  .sigillo::before{
-    content:"";position:absolute;inset:9px;border-radius:50%;
-    border:1px solid rgba(80,60,30,.45);
-  }
-  .sigillo span{
-    font-family:'Pinyon Script',cursive;font-size:3rem;color:#5a4526;
-    text-shadow:0 1px 0 rgba(255,240,210,.5);margin-top:.15em;
-  }
-  .sigillo[disabled]{cursor:default;opacity:.55;animation:none}
-  .sigillo:not([disabled]):active{transform:scale(.94)}
-  @keyframes respiro{
-    0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 0 rgba(201,169,110,.0), inset 0 -4px 10px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.35)}
-    50%{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 14px rgba(201,169,110,.08), inset 0 -4px 10px rgba(0,0,0,.25), inset 0 3px 6px rgba(255,255,255,.35)}
-  }
-  .tocca{
-    margin-top:1.6rem;font-family:'Jost',sans-serif;font-weight:300;
-    font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--avorio-soft);
-    padding-left:.3em;
-  }
-
-  /* ---------- PAGINA ---------- */
-  main{position:relative;z-index:2}
-  section{
-    min-height:100vh;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:5rem 1.6rem;
-  }
-  .contenitore{width:100%;max-width:520px;margin:0 auto}
-
-  .appare{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease, transform 1.3s cubic-bezier(.2,.7,.2,1)}
-  .appare.visibile{opacity:1;transform:none}
-  .ritardo-1{transition-delay:.25s}.ritardo-2{transition-delay:.5s}.ritardo-3{transition-delay:.8s}.ritardo-4{transition-delay:1.1s}
-
-  .etichetta{
-    font-family:'Jost',sans-serif;font-weight:300;font-size:.68rem;
-    letter-spacing:.42em;text-transform:uppercase;color:var(--oro);padding-left:.42em;
-  }
-  .ornamento{width:180px;height:auto;margin:1.8rem auto;display:block}
-
-  /* Hero */
-  .buon-natale{
-    font-family:'Pinyon Script',cursive;font-weight:400;
-    font-size:clamp(4rem,19vw,6.5rem);line-height:1.05;
+    text-align:center;padding:4rem 1.6rem}
+  .contenitore{width:100%;max-width:460px}
+  .logo{display:block;margin:0 auto 1.6rem;max-width:150px;max-height:110px;width:auto;height:auto}
+  .marchio{font-family:'Jost',sans-serif;font-weight:300;letter-spacing:.42em;font-size:.68rem;
+    color:var(--oro);text-transform:uppercase;padding-left:.42em}
+  .ornamento{width:160px;margin:1.8rem auto;display:block}
+  h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3.4rem,15vw,5rem);line-height:1.1;
     background:var(--gradiente-oro);background-size:220% 100%;
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:luccichio 7s ease-in-out infinite;
-    padding:0 .1em;
-  }
+    animation:luccichio 7s ease-in-out infinite;padding:0 .1em}
   @keyframes luccichio{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .sottotitolo{
-    font-style:italic;font-weight:300;font-size:1.35rem;line-height:1.5;
-    color:var(--avorio-soft);margin-top:1rem;
-  }
-  .scorri{
-    position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
-    width:1px;height:46px;background:linear-gradient(var(--oro),transparent);
-    animation:scorri 2.4s ease-in-out infinite;
-  }
-  @keyframes scorri{0%{opacity:0;transform:translate(-50%,-10px)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
-  #hero{position:relative}
+  .sottotitolo{font-style:italic;font-weight:300;font-size:1.4rem;line-height:1.5;color:var(--avorio-soft);margin-top:.8rem}
+  .testo{font-family:'Jost',sans-serif;font-weight:300;font-size:.92rem;line-height:1.85;
+    color:var(--avorio-soft);margin:2rem auto 2.4rem;max-width:380px}
+  .btn{display:block;max-width:300px;margin:0 auto;text-decoration:none;text-align:center;
+    font-family:'Jost',sans-serif;font-weight:400;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;
+    padding:1.15rem 1rem 1.15rem 1.28rem;background:var(--gradiente-oro);color:#2a2014;
+    -webkit-tap-highlight-color:transparent}
+  .appare{opacity:0;transform:translateY(18px);animation:entra 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+  .r1{animation-delay:.2s}.r2{animation-delay:.45s}.r3{animation-delay:.7s}.r4{animation-delay:.95s}.r5{animation-delay:1.2s}
+  @keyframes entra{to{opacity:1;transform:none}}
 
-  /* Messaggio */
-  .virgolette{
-    font-family:'Cormorant Garamond',serif;font-size:5.5rem;line-height:.6;
-    color:var(--oro);opacity:.55;margin-top:1.6rem;height:2.2rem;
-  }
-  .messaggio{
-    font-style:italic;font-weight:300;
-    font-size:clamp(1.3rem,5.4vw,1.6rem);line-height:1.65;
-    color:var(--avorio);white-space:pre-line;margin:1rem 0 2rem;
-  }
-  .firma{
-    font-family:'Pinyon Script',cursive;font-size:2.6rem;
-    color:var(--oro-chiaro);
-  }
+  footer{position:relative;z-index:2;text-align:center;padding:2.4rem 1.6rem 3rem;
+    border-top:1px solid rgba(201,169,110,.12)}
+  footer p{font-family:'Jost',sans-serif;font-weight:300;font-size:.7rem;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(243,236,224,.45);line-height:2}
 
-  /* Regalo */
-  .titolo-regalo{
-    font-weight:300;font-size:clamp(2rem,8.5vw,2.6rem);line-height:1.2;margin-top:1rem;
-  }
-  .titolo-regalo em{font-style:italic;color:var(--oro-chiaro)}
-  .carta{
-    position:relative;margin-top:2.4rem;padding:2.4rem 1.6rem 2rem;
-    border:1px solid var(--linea);
-    background:linear-gradient(180deg,rgba(201,169,110,.06),rgba(201,169,110,.015));
-    text-align:left;
-  }
-  .carta::before{
-    content:"";position:absolute;inset:6px;border:1px solid rgba(201,169,110,.14);pointer-events:none;
-  }
-  .carta .angolo{position:absolute;width:14px;height:14px;border-color:var(--oro);border-style:solid;opacity:.8}
-  .angolo.a1{top:-1px;left:-1px;border-width:1px 0 0 1px}
-  .angolo.a2{top:-1px;right:-1px;border-width:1px 1px 0 0}
-  .angolo.a3{bottom:-1px;left:-1px;border-width:0 0 1px 1px}
-  .angolo.a4{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-
-  .servizio{
-    display:flex;align-items:baseline;gap:.8rem;
-    padding:1.1rem 0;border-bottom:1px solid rgba(201,169,110,.16);
-  }
-  .servizio:last-child{border-bottom:none}
-  .servizio .testo{flex:1}
-  .servizio .nome{font-size:1.35rem;font-weight:400;line-height:1.3}
-  .servizio .descr{
-    font-family:'Jost',sans-serif;font-weight:300;font-size:.82rem;line-height:1.55;
-    color:var(--avorio-soft);margin-top:.35rem;
-  }
-  .servizio .qta{
-    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;
-    color:var(--oro-chiaro);white-space:nowrap;
-  }
-  .nota-regalo{
-    font-family:'Jost',sans-serif;font-weight:300;font-size:.8rem;line-height:1.7;
-    color:var(--avorio-soft);margin-top:2rem;
-  }
-
-
-  /* Pulsante che svela il regalo */
-  .scrigno{
-    margin:2.6rem auto 0;display:flex;flex-direction:column;align-items:center;gap:1.1rem;
-    background:none;border:none;cursor:pointer;color:var(--oro-chiaro);
-    -webkit-tap-highlight-color:transparent;
-  }
-  .scrigno svg{width:84px;height:84px;animation:galleggia 3.4s ease-in-out infinite;
-    filter:drop-shadow(0 0 14px rgba(201,169,110,.25))}
-  .scrigno span{
-    font-family:'Jost',sans-serif;font-weight:400;font-size:.74rem;letter-spacing:.28em;
-    text-transform:uppercase;padding:1rem 1.6rem 1rem 1.88rem;border:1px solid var(--linea);
-  }
-  .scrigno:active span{background:rgba(201,169,110,.08)}
-  .scrigno.via{opacity:0;transform:scale(.9);pointer-events:none;
-    transition:opacity .6s ease,transform .6s ease;height:0;margin:0;overflow:hidden}
-  @keyframes galleggia{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  .svela{display:grid;grid-template-rows:0fr;opacity:0;
-    transition:grid-template-rows 1.2s cubic-bezier(.2,.7,.2,1),opacity 1s ease .2s}
-  .svela > *{min-height:0}
-  .svela.aperta{grid-template-rows:1fr;opacity:1}
-  
-  .servizio{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
-  .svela.aperta .servizio{opacity:1;transform:none}
-
-
-  [hidden]{display:none !important}
-
-  /* Logo */
-  .logo{display:block;margin:0 auto 1.4rem;max-width:150px;max-height:110px;width:auto;height:auto}
-  .logo-piccolo{max-width:90px;max-height:70px;margin-bottom:.6rem;opacity:.85}
-
-  /* Riquadro "è già nell'app" */
-  .nell-app{
-    border:1px solid var(--linea);padding:1.6rem 1.3rem 1.4rem;margin-top:.4rem;
-    background:linear-gradient(180deg,rgba(201,169,110,.07),rgba(201,169,110,.02));
-  }
-  .nell-app .stellina{color:var(--oro);font-size:1rem;display:block;margin-bottom:.7rem}
-  .nell-app p{
-    font-family:'Jost',sans-serif;font-weight:300;font-size:.86rem;line-height:1.8;color:var(--avorio-soft);
-  }
-  .nell-app strong{font-weight:400;color:var(--avorio)}
-  .nell-app em{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--oro-chiaro)}
-  .nell-app .btn{margin-top:1.2rem}
-
-  /* Come usarlo */
-  .invito{font-weight:300;font-size:clamp(1.8rem,7.5vw,2.3rem);line-height:1.25;margin-top:1rem}
-  .invito em{color:var(--oro-chiaro)}
-  .testo-invito{
-    font-family:'Jost',sans-serif;font-weight:300;font-size:.92rem;line-height:1.8;
-    color:var(--avorio-soft);margin:1.4rem auto 2.4rem;max-width:400px;
-  }
-  .pulsanti{display:flex;flex-direction:column;gap:.9rem;max-width:320px;margin:0 auto}
-  .btn{
-    display:block;text-decoration:none;text-align:center;
-    font-family:'Jost',sans-serif;font-weight:400;font-size:.74rem;
-    letter-spacing:.28em;text-transform:uppercase;padding:1.15rem 1rem 1.15rem 1.28rem;
-    transition:background .3s ease,color .3s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .btn.pieno{background:var(--gradiente-oro);color:#2a2014}
-  .btn.vuoto{border:1px solid var(--linea);color:var(--oro-chiaro)}
-  .btn.vuoto:active{background:rgba(201,169,110,.08)}
-
-  footer{
-    position:relative;z-index:2;text-align:center;padding:3rem 1.6rem 3.4rem;
-    border-top:1px solid rgba(201,169,110,.12);
-  }
-  footer .monogramma{font-family:'Pinyon Script',cursive;font-size:2.4rem;color:var(--oro)}
-  footer p{
-    font-family:'Jost',sans-serif;font-weight:300;font-size:.7rem;letter-spacing:.2em;
-    text-transform:uppercase;color:rgba(243,236,224,.45);margin-top:.6rem;line-height:2;
-  }
-
-
-  @media (prefers-reduced-motion:reduce){
-    .appare{transition:none;opacity:1;transform:none}
-    .buon-natale,.sigillo,.scorri{animation:none}
-  }
+  @media (prefers-reduced-motion:reduce){.appare{animation:none;opacity:1;transform:none}h1{animation:none}}
 </style>
 </head>
-<body class="chiusa">
-
+<body>
 <div class="alone"></div>
 <canvas id="neve"></canvas>
 
-<!-- ============ BUSTA ============ -->
-<div class="busta" id="busta">
-  <div class="meta su"></div>
-  <div class="meta giu"></div>
-  <div class="contenuto">
-    <img class="logo" src="../logo.png" alt="Enjoy Bio Hair Spa" onerror="this.remove()">
-    <div class="marchio">Enjoy Bio Hair Spa</div>
-    <div class="per-te" id="perTe">Per Letizia</div>
-    <button class="sigillo" id="sigillo" disabled aria-label="Apri il regalo"><span>E</span></button>
-    <div class="tocca" id="tocca">Un attimo…</div>
+<main>
+  <div class="contenitore">
+    <img class="logo appare" src="logo.png" alt="Enjoy Bio Hair Spa" onerror="this.remove()">
+    <div class="marchio appare r1">Enjoy Bio Hair Spa</div>
+    <svg class="ornamento appare r2" viewBox="0 0 180 20" fill="none" aria-hidden="true">
+      <line x1="0" y1="10" x2="72" y2="10" stroke="#c9a96e" stroke-width=".6"/>
+      <line x1="108" y1="10" x2="180" y2="10" stroke="#c9a96e" stroke-width=".6"/>
+      <path d="M90 1 L92.2 7.8 L99 10 L92.2 12.2 L90 19 L87.8 12.2 L81 10 L87.8 7.8 Z" fill="#c9a96e"/>
+      <circle cx="76" cy="10" r="1.2" fill="#c9a96e"/><circle cx="104" cy="10" r="1.2" fill="#c9a96e"/>
+    </svg>
+    <h1 class="appare r2">Gift Card</h1>
+    <p class="sottotitolo appare r3">regala un momento<br>di puro benessere</p>
+    <p class="testo appare r4">
+      Ogni regalo Enjoy è pensato su misura: scegliamo insieme i servizi,
+      tu aggiungi il tuo messaggio, noi lo trasformiamo in un biglietto
+      elegante da inviare con un semplice link.
+    </p>
+    <a class="btn appare r5" href="tel:+390952165888">Chiama il salone</a>
   </div>
-</div>
-
-<main id="pagina" aria-hidden="true">
-
-  <!-- Auguri -->
-  <section id="hero">
-    <div class="contenitore">
-      <div class="etichetta appare">Natale 2026</div>
-      <svg class="ornamento appare ritardo-1" viewBox="0 0 180 20" fill="none" aria-hidden="true">
-        <line x1="0" y1="10" x2="72" y2="10" stroke="#c9a96e" stroke-width=".6"/>
-        <line x1="108" y1="10" x2="180" y2="10" stroke="#c9a96e" stroke-width=".6"/>
-        <path d="M90 1 L92.2 7.8 L99 10 L92.2 12.2 L90 19 L87.8 12.2 L81 10 L87.8 7.8 Z" fill="#c9a96e"/>
-        <circle cx="76" cy="10" r="1.2" fill="#c9a96e"/><circle cx="104" cy="10" r="1.2" fill="#c9a96e"/>
-      </svg>
-      <h1 class="buon-natale appare ritardo-2">Buon Natale</h1>
-      <p class="sottotitolo appare ritardo-3" id="sottotitolo">qualcuno ha pensato a te<br>in un modo speciale</p>
-    </div>
-    <div class="scorri" aria-hidden="true"></div>
-  </section>
-
-  <!-- Messaggio -->
-  <section id="sezMessaggio">
-    <div class="contenitore">
-      <div class="etichetta appare">Un pensiero per te</div>
-      <div class="virgolette appare ritardo-1" aria-hidden="true">“</div>
-      <p class="messaggio appare ritardo-2" id="messaggio"></p>
-      <div class="firma appare ritardo-3" id="firma"></div>
-    </div>
-  </section>
-
-  <!-- Regalo -->
-  <section id="sezRegalo">
-    <div class="contenitore">
-      <div class="etichetta appare">Il tuo regalo</div>
-      <h2 class="titolo-regalo appare ritardo-1" id="titoloRegalo">Un momento<br><em>tutto per te</em></h2>
-
-      <button class="scrigno appare ritardo-2" id="btnScopri" aria-expanded="false" aria-controls="cartaRegalo">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="10" y="28" width="44" height="28" stroke="#c9a96e" stroke-width="1.2"/>
-          <rect x="7" y="20" width="50" height="9" stroke="#c9a96e" stroke-width="1.2"/>
-          <line x1="32" y1="20" x2="32" y2="56" stroke="#c9a96e" stroke-width="1.2"/>
-          <path d="M32 20 C26 10 16 10 18 16 C20 21 32 20 32 20 Z" stroke="#c9a96e" stroke-width="1.2"/>
-          <path d="M32 20 C38 10 48 10 46 16 C44 21 32 20 32 20 Z" stroke="#c9a96e" stroke-width="1.2"/>
-        </svg>
-        <span>Scopri il tuo regalo</span>
-      </button>
-
-      <div class="svela" id="cartaRegalo">
-        <div class="carta">
-          <span class="angolo a1"></span><span class="angolo a2"></span>
-          <span class="angolo a3"></span><span class="angolo a4"></span>
-          <div id="listaServizi"></div>
-        </div>
-        <p class="nota-regalo">
-          Ogni servizio inizia con una consulenza dedicata:<br>
-          lo costruiremo insieme, sui tuoi capelli.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ti aspettiamo -->
-  <section id="sezInvito">
-    <div class="contenitore">
-      <div class="etichetta appare">Ti aspettiamo</div>
-      <h2 class="invito appare ritardo-1">Il tuo regalo<br><em>è già pronto</em></h2>
-      <p class="testo-invito appare ritardo-2">
-        Attivalo nell'app e scegli tu il giorno:<br>
-        al resto pensiamo noi.
-      </p>
-      <div class="pulsanti appare ritardo-3">
-        <a class="btn pieno" id="btnApp" href="#">Attiva il tuo regalo</a>
-        <div class="nell-app">
-          <span class="stellina" aria-hidden="true">✦</span>
-          <p>Il tuo regalo è già nell'app Enjoy.<br>
-          Lo trovi tra i <strong>Pacchetti consigliati</strong>, con la dicitura <em>“Pensato per te”</em>:
-          toccalo e attivalo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <img class="logo logo-piccolo" src="../logo.png" alt="" onerror="this.remove()">
-    <div class="monogramma">Enjoy</div>
-    <p>Bio Hair Spa<br>Via Padova 50 · Catania<br>095 2165888</p>
-  </footer>
 </main>
 
+<footer>
+  <p>Via Padova 50 · Catania<br>095 2165888</p>
+</footer>
+
 <script>
-/* =====================================================
-   ✏️  DA COMPILARE PER OGNI REGALO
-   ===================================================== */
-const REGALO = {
-  destinataria: 'Letizia',
-  mittente: 'Marco',
-
-  // Il messaggio di lui. Per andare a capo usa \n
-  messaggio:
-    "Quest'anno ti regalo il tempo che non ti prendi mai.\n" +
-    "Un pomeriggio solo tuo, senza pensare a niente,\n" +
-    "perché te lo meriti più di chiunque altro.\n\n" +
-    "Buon Natale, amore mio.",
-
-  servizi: [
-    { nome: 'Consulenza personalizzata', descrizione: 'Ascolto, analisi del capello e un rituale pensato su di te.', quantita: 1 },
-    { nome: 'Rituale biologico',         descrizione: 'Trattamento rigenerante con attivi naturali, senza cheratina.', quantita: 2 },
-    { nome: 'Color makeUp',              descrizione: 'Colore luminoso senza decolorante.', quantita: 1 },
-    { nome: 'Piega wellness',            descrizione: 'Il tocco finale, morbido e luminoso.', quantita: 4 }
-  ]
-};
-// Indirizzo dell'app Enjoy: il pulsante "Attiva il tuo regalo" porta qui.
-const LINK_APP = '';
-/* ===================================================== */
-
-function riempiPagina(d){
-  document.title = "Per " + d.destinataria;
-  document.getElementById('perTe').textContent = 'Per ' + d.destinataria;
-
-  const msg = (d.messaggio || '').trim();
-  if (msg){
-    document.getElementById('messaggio').textContent = msg;
-    document.getElementById('firma').textContent = d.mittente ? '— ' + d.mittente : '';
-  } else {
-    document.getElementById('sezMessaggio').remove();
-  }
-
-  if (d.mittente){
-    const st = document.getElementById('sottotitolo');
-    st.innerHTML = '';
-    st.append(document.createTextNode(d.mittente + ' ha pensato a te'),
-              document.createElement('br'),
-              document.createTextNode('in un modo speciale'));
-  }
-
-  const lista = document.getElementById('listaServizi');
-  (d.servizi || []).forEach((s, i) => {
-    const riga = document.createElement('div'); riga.className = 'servizio';
-    riga.style.transitionDelay = (0.5 + i * 0.25) + 's';
-    const testo = document.createElement('div'); testo.className = 'testo';
-    const nome = document.createElement('div'); nome.className = 'nome'; nome.textContent = s.nome;
-    testo.appendChild(nome);
-    if (s.descrizione){
-      const de = document.createElement('div'); de.className = 'descr'; de.textContent = s.descrizione;
-      testo.appendChild(de);
-    }
-    riga.appendChild(testo);
-    if (s.quantita && s.quantita > 1){
-      const q = document.createElement('div'); q.className = 'qta'; q.textContent = '× ' + s.quantita;
-      riga.appendChild(q);
-    }
-    lista.appendChild(riga);
-  });
-
-  const btnApp = document.getElementById('btnApp');
-  if (LINK_APP){ btnApp.href = LINK_APP; }
-  else { btnApp.hidden = true; }   // senza indirizzo resta solo il riquadro con le istruzioni
-
-  const btn = document.getElementById('btnScopri');
-  btn.addEventListener('click', () => {
-    if (navigator.vibrate) navigator.vibrate(12);
-    btn.classList.add('via');
-    btn.setAttribute('aria-expanded', 'true');
-    document.getElementById('cartaRegalo').classList.add('aperta');
-  }, { once: true });
-}
-
-/* ================== APERTURA BUSTA ================== */
-function apri(){
-  const busta = document.getElementById('busta');
-  if (navigator.vibrate) navigator.vibrate(12);
-  busta.classList.add('aperta');
-  document.body.classList.remove('chiusa');
-  document.getElementById('pagina').removeAttribute('aria-hidden');
-  window.scrollTo(0,0);
-  setTimeout(() => {
-    document.querySelectorAll('#hero .appare').forEach(el => el.classList.add('visibile'));
-  }, 500);
-  setTimeout(() => busta.classList.add('finita'), 1500);
-}
-
-const osservatore = new IntersectionObserver(voci => {
-  voci.forEach(v => { if (v.isIntersecting){ v.target.classList.add('visibile'); osservatore.unobserve(v.target); } });
-}, { threshold: .18 });
-
-riempiPagina(REGALO);
-document.querySelectorAll('main section:not(#hero) .appare').forEach(el => osservatore.observe(el));
-(() => {
-  const sigillo = document.getElementById('sigillo');
-  sigillo.disabled = false;
-  document.getElementById('tocca').textContent = 'Tocca il sigillo';
-  sigillo.addEventListener('click', apri, { once: true });
-})();
-
-/* ================== NEVE D'ORO ================== */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const c = document.getElementById('neve'), ctx = c.getContext('2d');
-  let w, h, dpr, fiocchi = [], attivo = true;
+  let w, h, fiocchi = [], attivo = true;
   function misura(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
-    c.width = w * dpr; c.height = h * dpr;
-    c.style.width = w + 'px'; c.style.height = h + 'px';
+    c.width = w * dpr; c.height = h * dpr; c.style.width = w + 'px'; c.style.height = h + 'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  function nuovo(inizio){
-    return {
-      x: Math.random() * w,
-      y: inizio ? Math.random() * h : -10,
-      r: Math.random() * 1.6 + .5,
-      v: Math.random() * .35 + .15,
-      o: Math.random() * Math.PI * 2,
-      a: Math.random() * .5 + .25,
-      oro: Math.random() < .6
-    };
-  }
+  const nuovo = inizio => ({ x: Math.random()*w, y: inizio ? Math.random()*h : -10,
+    r: Math.random()*1.6+.5, v: Math.random()*.35+.15, o: Math.random()*6.28,
+    a: Math.random()*.5+.25, oro: Math.random() < .6 });
   misura();
-  const quanti = Math.round(Math.min(60, w * h / 14000));
-  for (let i = 0; i < quanti; i++) fiocchi.push(nuovo(true));
+  for (let i = 0; i < Math.round(Math.min(60, w*h/14000)); i++) fiocchi.push(nuovo(true));
   addEventListener('resize', misura);
   document.addEventListener('visibilitychange', () => { attivo = !document.hidden; if (attivo) requestAnimationFrame(disegna); });
   function disegna(){
     if (!attivo) return;
     ctx.clearRect(0,0,w,h);
     for (const f of fiocchi){
-      f.o += .01; f.y += f.v; f.x += Math.sin(f.o) * .25;
-      if (f.y > h + 10) Object.assign(f, nuovo(false));
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = f.oro ? `rgba(233,211,163,${f.a})` : `rgba(243,236,224,${f.a * .7})`;
+      f.o += .01; f.y += f.v; f.x += Math.sin(f.o)*.25;
+      if (f.y > h+10) Object.assign(f, nuovo(false));
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fillStyle = f.oro ? `rgba(233,211,163,${f.a})` : `rgba(243,236,224,${f.a*.7})`;
       ctx.fill();
     }
     requestAnimationFrame(disegna);
