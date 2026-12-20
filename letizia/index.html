@@ -253,6 +253,25 @@
   .nell-app em{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--oro-chiaro)}
   .nell-app .btn{margin-top:1.2rem}
 
+
+  /* Canzone */
+  .canzone{margin-top:4rem}
+  .cornice-video{position:relative;margin-top:1.4rem;padding:8px;border:1px solid var(--linea)}
+  .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .video iframe,#ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .segnaposto{position:absolute;inset:0;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 45%,#1d1914,#070605)}
+  .segnaposto span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--oro);color:var(--oro-chiaro);font-size:1.3rem;padding-left:4px}
+  .titolo-canzone{font-style:italic;font-size:1.25rem;color:var(--oro-chiaro);margin-top:1rem}
+  .invito-ascolto{font-family:'Jost',sans-serif;font-weight:300;font-size:.78rem;letter-spacing:.14em;
+    color:var(--avorio-soft);margin-top:.5rem;opacity:0;transition:opacity .8s ease}
+  .invito-ascolto.mostra{opacity:1}
+  .nota{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--linea);background:rgba(11,10,9,.75);color:var(--oro-chiaro);
+    font-size:1.2rem;cursor:pointer;backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+  .nota.ferma{opacity:.55}
+
   /* Come usarlo */
   .invito{font-weight:300;font-size:clamp(1.8rem,7.5vw,2.3rem);line-height:1.25;margin-top:1rem}
   .invito em{color:var(--oro-chiaro)}
@@ -305,6 +324,8 @@
   </div>
 </div>
 
+<button class="nota" id="nota" aria-label="Musica" hidden><span id="notaIcona">♪</span></button>
+
 <main id="pagina" aria-hidden="true">
 
   <!-- Auguri -->
@@ -330,6 +351,19 @@
       <div class="virgolette appare ritardo-1" aria-hidden="true">“</div>
       <p class="messaggio appare ritardo-2" id="messaggio"></p>
       <div class="firma appare ritardo-3" id="firma"></div>
+
+      <div class="canzone appare" id="canzone">
+        <div class="etichetta">La vostra canzone</div>
+        <div class="cornice-video">
+          <span class="angolo a1"></span><span class="angolo a2"></span>
+          <span class="angolo a3"></span><span class="angolo a4"></span>
+          <div class="video"><div id="ytPlayer"></div>
+            <div class="segnaposto" id="segnaposto"><span>▶</span></div>
+          </div>
+        </div>
+        <div class="titolo-canzone" id="titoloCanzone"></div>
+        <div class="invito-ascolto" id="invitoAscolto">Tocca il video per ascoltarla</div>
+      </div>
     </div>
   </section>
 
@@ -416,6 +450,10 @@ const REGALO = {
     { nome: 'Piega wellness',       quantita: 1 }
   ]
 };
+// Canzone: ID del video YouTube ufficiale (la parte dopo "v=" o dopo "youtu.be/").
+// Vuoto = nessun video (in anteprima si vede il riquadro).
+const CANZONE = { youtubeId: 'cLJp-YJeuzc', titolo: 'La cura · Franco Battiato' };
+
 // Indirizzo dell'app Enjoy: il pulsante "Attiva il tuo regalo" porta qui.
 const LINK_APP = '';
 /* ===================================================== */
@@ -473,10 +511,62 @@ function riempiPagina(d){
   }, { once: true });
 }
 
+
+/* ================== CANZONE (YouTube) ================== */
+let player = null, playerPronto = false, inRiproduzione = false;
+document.getElementById('titoloCanzone').textContent = CANZONE.titolo || '';
+if (!CANZONE.youtubeId && !CANZONE.titolo) document.getElementById('canzone').remove();
+
+if (CANZONE.youtubeId){
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+}
+window.onYouTubeIframeAPIReady = function(){
+  player = new YT.Player('ytPlayer', {
+    videoId: CANZONE.youtubeId,
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+    events: {
+      onReady: () => { playerPronto = true; document.getElementById('segnaposto').remove(); },
+      onError: () => {
+        // il proprietario non permette il video su altri siti: link a YouTube
+        const v = document.querySelector('#canzone .cornice-video');
+        const a = document.createElement('a');
+        a.className = 'btn vuoto'; a.textContent = 'Ascolta su YouTube';
+        a.href = 'https://youtu.be/' + CANZONE.youtubeId; a.target = '_blank'; a.rel = 'noopener';
+        a.style.maxWidth = '320px'; a.style.margin = '1.4rem auto 0';
+        v.replaceWith(a);
+        document.getElementById('nota').hidden = true;
+        document.getElementById('invitoAscolto').remove();
+      },
+      onStateChange: e => {
+        inRiproduzione = (e.data === YT.PlayerState.PLAYING);
+        const n = document.getElementById('nota');
+        n.classList.toggle('ferma', !inRiproduzione);
+        if (inRiproduzione) document.getElementById('invitoAscolto').classList.remove('mostra');
+      }
+    }
+  });
+};
+function avviaCanzone(){
+  if (!CANZONE.youtubeId) return;
+  document.getElementById('nota').hidden = false;
+  if (playerPronto){ try{ player.playVideo(); }catch(e){} }
+  // se il telefono blocca la partenza (iPhone), invitiamo a toccare il video
+  setTimeout(() => {
+    if (!inRiproduzione) document.getElementById('invitoAscolto').classList.add('mostra');
+  }, 2500);
+}
+document.getElementById('nota').addEventListener('click', () => {
+  if (!playerPronto) return;
+  if (inRiproduzione) player.pauseVideo(); else player.playVideo();
+});
+
 /* ================== APERTURA BUSTA ================== */
 function apri(){
   const busta = document.getElementById('busta');
   if (navigator.vibrate) navigator.vibrate(12);
+  avviaCanzone();
   busta.classList.add('aperta');
   document.body.classList.remove('chiusa');
   document.getElementById('pagina').removeAttribute('aria-hidden');
