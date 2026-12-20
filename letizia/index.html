@@ -299,9 +299,8 @@
   <div class="meta su"></div>
   <div class="meta giu"></div>
   <div class="contenuto">
-    <img class="logo" src="../logo.png" alt="Enjoy" onerror="this.remove()">
     <div class="per-te" id="perTe">Per Letizia</div>
-    <button class="sigillo" id="sigillo" disabled aria-label="Apri il regalo"><span>E</span></button>
+    <button class="sigillo" id="sigillo" disabled aria-label="Apri il regalo"><span id="iniziale">L</span></button>
     <div class="tocca" id="tocca">Un attimo…</div>
   </div>
 </div>
@@ -424,6 +423,7 @@ const LINK_APP = '';
 function riempiPagina(d){
   document.title = "Per " + d.destinataria;
   document.getElementById('perTe').textContent = 'Per ' + d.destinataria;
+  document.getElementById('iniziale').textContent = d.destinataria.charAt(0).toUpperCase();
 
   const msg = (d.messaggio || '').trim();
   if (msg){
