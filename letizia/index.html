@@ -254,16 +254,31 @@
   .nell-app .btn{margin-top:1.2rem}
 
 
+
+  /* Foto */
+  .foto{position:relative;margin:2.2rem auto .6rem;padding:8px;border:1px solid var(--linea);
+    width:100%;max-width:340px}
+  .foto::before{content:"";position:absolute;inset:3px;border:1px solid rgba(201,169,110,.12);pointer-events:none}
+  .foto-dentro{position:relative;aspect-ratio:3/4;overflow:hidden;background:#15120e}
+  .foto-dentro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transform:scale(1.06);transition:opacity 2s ease,transform 6s ease}
+  .foto.visibile .foto-dentro img.caricata{opacity:1;transform:scale(1)}
+  .foto-dentro::after{content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+  .foto-segnaposto{position:absolute;inset:0;display:grid;place-items:center;
+    background:radial-gradient(ellipse at 50% 40%,#2a231b,#0f0d0a 75%);
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(236,216,174,.5)}
+
   /* Canzone */
-  .canzone{margin-top:4rem}
-  .cornice-video{position:relative;margin-top:1.4rem;padding:8px;border:1px solid var(--linea)}
-  .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .canzone{margin:4.5rem auto 0;width:100%;max-width:380px;opacity:.7}
+  .cornice-video{position:relative;margin:1rem auto 0;padding:0;border:none;width:100%;max-width:372px}
+  .video{position:relative;width:100%;height:204px;background:#000;overflow:hidden}
   .video iframe,#ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
   .segnaposto{position:absolute;inset:0;display:grid;place-items:center;
     background:radial-gradient(circle at 50% 45%,#1d1914,#070605)}
   .segnaposto span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
     border:1px solid var(--oro);color:var(--oro-chiaro);font-size:1.3rem;padding-left:4px}
-  .titolo-canzone{font-style:italic;font-size:1.25rem;color:var(--oro-chiaro);margin-top:1rem}
+  .titolo-canzone{font-style:italic;font-size:.95rem;opacity:.8;color:var(--oro-chiaro);margin-top:1rem}
   .invito-ascolto{font-family:'Jost',sans-serif;font-weight:300;font-size:.78rem;letter-spacing:.14em;
     color:var(--avorio-soft);margin-top:.5rem;opacity:0;transition:opacity .8s ease}
   .invito-ascolto.mostra{opacity:1}
@@ -348,22 +363,18 @@
   <section id="sezMessaggio">
     <div class="contenitore">
       <div class="etichetta appare">Un pensiero per te</div>
+      <figure class="foto appare ritardo-1" id="foto">
+        <span class="angolo a1"></span><span class="angolo a2"></span>
+        <span class="angolo a3"></span><span class="angolo a4"></span>
+        <div class="foto-dentro">
+          <div class="foto-segnaposto">la vostra foto</div>
+          <img id="fotoImg" alt="">
+        </div>
+      </figure>
       <div class="virgolette appare ritardo-1" aria-hidden="true">“</div>
       <p class="messaggio appare ritardo-2" id="messaggio"></p>
       <div class="firma appare ritardo-3" id="firma"></div>
 
-      <div class="canzone appare" id="canzone">
-        <div class="etichetta">La vostra canzone</div>
-        <div class="cornice-video">
-          <span class="angolo a1"></span><span class="angolo a2"></span>
-          <span class="angolo a3"></span><span class="angolo a4"></span>
-          <div class="video"><div id="ytPlayer"></div>
-            <div class="segnaposto" id="segnaposto"><span>▶</span></div>
-          </div>
-        </div>
-        <div class="titolo-canzone" id="titoloCanzone"></div>
-        <div class="invito-ascolto" id="invitoAscolto">Tocca il video per ascoltarla</div>
-      </div>
     </div>
   </section>
 
@@ -416,6 +427,16 @@
           toccalo e attivalo.</p>
         </div>
       </div>
+      <div class="canzone appare" id="canzone">
+        <div class="etichetta" style="font-size:.6rem;opacity:.8">La vostra canzone</div>
+        <div class="cornice-video">
+          <div class="video"><div id="ytPlayer"></div>
+            <div class="segnaposto" id="segnaposto"><span>▶</span></div>
+          </div>
+        </div>
+        <div class="titolo-canzone" id="titoloCanzone"></div>
+        <div class="invito-ascolto" id="invitoAscolto">Tocca il video per ascoltarla</div>
+      </div>
     </div>
   </section>
 
@@ -450,6 +471,11 @@ const REGALO = {
     { nome: 'Piega wellness',       quantita: 1 }
   ]
 };
+// Foto: nome del file caricato nella cartella letizia (vuoto = nessuna foto).
+const FOTO = 'foto.jpg';
+// true solo per l'anteprima: se la foto manca mostra il riquadro "la vostra foto".
+const ANTEPRIMA_FOTO = false;
+
 // Canzone: ID del video YouTube ufficiale (la parte dopo "v=" o dopo "youtu.be/").
 // Vuoto = nessun video (in anteprima si vede il riquadro).
 const CANZONE = { youtubeId: 'cLJp-YJeuzc', titolo: 'La cura · Franco Battiato' };
@@ -511,6 +537,16 @@ function riempiPagina(d){
   }, { once: true });
 }
 
+
+
+/* ================== FOTO ================== */
+(() => {
+  const fig = document.getElementById('foto'), img = document.getElementById('fotoImg');
+  if (!FOTO){ fig.remove(); return; }
+  img.onload = () => { img.classList.add('caricata'); fig.querySelector('.foto-segnaposto').remove(); };
+  img.onerror = () => { if (!ANTEPRIMA_FOTO) fig.remove(); };
+  img.src = FOTO;
+})();
 
 /* ================== CANZONE (YouTube) ================== */
 let player = null, playerPronto = false, inRiproduzione = false;
@@ -585,9 +621,18 @@ riempiPagina(REGALO);
 document.querySelectorAll('main section:not(#hero) .appare').forEach(el => osservatore.observe(el));
 (() => {
   const sigillo = document.getElementById('sigillo');
-  sigillo.disabled = false;
-  document.getElementById('tocca').textContent = 'Tocca il sigillo';
+  const abilita = () => {
+    if (!sigillo.disabled) return;
+    sigillo.disabled = false;
+    document.getElementById('tocca').textContent = 'Tocca il sigillo';
+  };
   sigillo.addEventListener('click', apri, { once: true });
+  if (CANZONE.youtubeId){
+    // aspetta che il video sia pronto (massimo 5 secondi), così la musica parte al tocco
+    document.getElementById('tocca').textContent = 'Un attimo…';
+    const attesa = setInterval(() => { if (playerPronto){ clearInterval(attesa); abilita(); } }, 150);
+    setTimeout(() => { clearInterval(attesa); abilita(); }, 5000);
+  } else abilita();
 })();
 
 /* ================== NEVE D'ORO ================== */
