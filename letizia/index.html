@@ -237,8 +237,8 @@
   [hidden]{display:none !important}
 
   /* Logo */
-  .logo{display:block;margin:0 auto 1.4rem;max-width:150px;max-height:110px;width:auto;height:auto}
-  .logo-piccolo{max-width:90px;max-height:70px;margin-bottom:.6rem;opacity:.85}
+  .logo{display:block;margin:0 auto .6rem;max-width:230px;max-height:100px;width:auto;height:auto}
+  .logo-piccolo{max-width:160px;max-height:70px;margin-bottom:1rem;opacity:.9}
 
   /* Riquadro "è già nell'app" */
   .nell-app{
@@ -299,8 +299,7 @@
   <div class="meta su"></div>
   <div class="meta giu"></div>
   <div class="contenuto">
-    <img class="logo" src="../logo.png" alt="Enjoy Bio Hair Spa" onerror="this.remove()">
-    <div class="marchio">Enjoy Bio Hair Spa</div>
+    <img class="logo" src="../logo.png" alt="Enjoy" onerror="this.remove()">
     <div class="per-te" id="perTe">Per Letizia</div>
     <button class="sigillo" id="sigillo" disabled aria-label="Apri il regalo"><span>E</span></button>
     <div class="tocca" id="tocca">Un attimo…</div>
@@ -388,9 +387,8 @@
   </section>
 
   <footer>
-    <img class="logo logo-piccolo" src="../logo.png" alt="" onerror="this.remove()">
-    <div class="monogramma">Enjoy</div>
-    <p>Bio Hair Spa<br>Via Padova 50 · Catania<br>095 2165888</p>
+    <img class="logo logo-piccolo" src="../logo.png" alt="Enjoy" onerror="this.remove()">
+    <p>Via Padova 50 · Catania<br>095 2165888</p>
   </footer>
 </main>
 
@@ -400,20 +398,23 @@
    ===================================================== */
 const REGALO = {
   destinataria: 'Letizia',
-  mittente: 'Marco',
+  mittente: 'Antonio',
 
   // Il messaggio di lui. Per andare a capo usa \n
   messaggio:
-    "Quest'anno ti regalo il tempo che non ti prendi mai.\n" +
-    "Un pomeriggio solo tuo, senza pensare a niente,\n" +
-    "perché te lo meriti più di chiunque altro.\n\n" +
-    "Buon Natale, amore mio.",
+    "Buon Natale, amore mio.\n" +
+    "Un piccolo pensiero per farti coccolare\n" +
+    "e ricordarti quanto sei speciale.\n\n" +
+    "Il mio regalo più grande\n" +
+    "resti sempre tu.\n\n" +
+    "Ti amo.",
 
   servizi: [
-    { nome: 'Consulenza personalizzata', descrizione: 'Ascolto, analisi del capello e un rituale pensato su di te.', quantita: 1 },
-    { nome: 'Rituale biologico',         descrizione: 'Trattamento rigenerante con attivi naturali, senza cheratina.', quantita: 2 },
-    { nome: 'Color makeUp',              descrizione: 'Colore luminoso senza decolorante.', quantita: 1 },
-    { nome: 'Piega wellness',            descrizione: 'Il tocco finale, morbido e luminoso.', quantita: 4 }
+    { nome: 'Agricolor ricrescita', quantita: 2 },
+    { nome: 'Ricostruzione Oway',   quantita: 2 },
+    { nome: 'Sculp Enhancer',       quantita: 2 },
+    { nome: 'Piega',                quantita: 2 },
+    { nome: 'Piega wellness',       quantita: 1 }
   ]
 };
 // Indirizzo dell'app Enjoy: il pulsante "Attiva il tuo regalo" porta qui.
